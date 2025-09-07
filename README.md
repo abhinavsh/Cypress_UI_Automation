@@ -189,3 +189,21 @@ describe('Dashboard Tests', () => {
   });
 });
 ```
+### 💡 Notes:
+
+- ✅ **cypress.config.js** This is the main configuration file for Cypress, defining global settings for the test environment, such as the base URL, viewport size, and command timeouts.
+
+- ✅ **cypress/pages/BasePage.js** A base page object class that provides reusable methods for common actions like navigating to a URL or selecting DOM elements.
+- ✅ **cypress/support/commands.js** Defines custom Cypress commands, such as the login command, to encapsulate reusable test actions.
+- ✅ **cypress/e2e/login/login.cy.js** Contains end-to-end (E2E) test cases for the login feature of the OrangeHRM application, using the LoginPage page object.
+- ✅ **cypress/e2e/time/Time.cy.js** Contains E2E test cases for the Time module, specifically testing navigation to the "My Timesheet" page and timesheet editing functionality.
+- ✅ Cypress logs in only once per test run, stores cookies/session storage.
+- ✅ For every new test, Cypress restores the session instead of logging in again. ⚡ Super fast.
+- ✅ 
+
+### 🚀 Flow of Execution: 
+
+1. **Config** sets the base URL → all cy.visit() calls are relative.
+2. **commands.js** defines reusable commands like cy.login().
+3. **Page Objects (POM)** (LoginPage, TimePage, BasePage) hold the locators and actions for each page.
+4. **Tests** (*.cy.js) use cy.login() + POM methods to perform actual scenarios.

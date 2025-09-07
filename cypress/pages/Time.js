@@ -7,14 +7,16 @@ export class TimePage extends BasePage {
       time: `//span[text()='Time']`,
       timesheet_dropdown_button: `//span[contains(text(),'Timesheets ')]`,
       myTimesheetButton: `//a[contains(text(),'My Timesheets')]`,
-      // Add more selectors as needed
+      noRecordFoundtest: `//td[text()='No Records Found']`,
+      editButton: `//button[contains(normalize-space(.), 'Edit')]`
+      
     };
   }
 
   clickTime(){
     cy.xpath(this.selectors.time).click();
   }
-  
+
   clickTimesheetDropdown() {
     cy.xpath(this.selectors.timesheet_dropdown_button).click();
   }
@@ -23,5 +25,11 @@ export class TimePage extends BasePage {
     cy.xpath(this.selectors.myTimesheetButton).click();
   }
 
-  // Add more methods as needed
+  checkNoRecordFound() {
+    return cy.xpath(this.selectors.noRecordFoundtest).then($el => $el.length > 0);
+  }
+
+  clickEditButton() {
+    cy.xpath(this.selectors.editButton).click();
+  }
 }

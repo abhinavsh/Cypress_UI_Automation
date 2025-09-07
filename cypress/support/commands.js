@@ -35,6 +35,31 @@ const loginPage = new LoginPage();
  * @example cy.login('testuser', 'password123')
  */
 Cypress.Commands.add('login', (username, password) => {
-  loginPage.visit('/login');
+  loginPage.visit('auth/login');
   loginPage.login(username, password);
 });
+
+/**
+🔑 What this does
+
+Cypress.Commands.add() lets you create custom Cypress commands.
+
+Instead of writing login steps in every test (visit → type username → type password → click login), you can just write:
+
+cy.login('admin', 'password123');
+
+Cypress will automatically:
+
+1. Go to login page (visit('auth/login')).
+2. Fill in credentials using your LoginPage POM.
+3. Submit the form.
+
+✅ Why use commands.js?
+
+DRY principle (Don’t Repeat Yourself): avoids duplicating login code in every test.
+
+Keeps tests clean & readable.
+
+If login changes (e.g., 2FA, new selectors), you only update commands.js, not 50+ tests.
+
+**/

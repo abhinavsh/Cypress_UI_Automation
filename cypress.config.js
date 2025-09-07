@@ -3,7 +3,8 @@ const { defineConfig } = require("cypress");
 module.exports = defineConfig({
   e2e: {
     // The base URL for your application under test
-    baseUrl: "https://opensource-demo.orangehrmlive.com/web/index.php/auth/",
+    // This tells Cypress that every cy.visit('/something') will be appended to this baseUrl.
+    baseUrl: "https://opensource-demo.orangehrmlive.com/web/index.php/",
 
     // Default viewport size
     viewportWidth: 1280,

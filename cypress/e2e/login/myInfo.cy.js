@@ -42,6 +42,5 @@ describe('My Info Page', () => {
       cy.url().should('include', url);
       cy.get('h6.oxd-text').should('contain', name);
     });
-
   });
 });

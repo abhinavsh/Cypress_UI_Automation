@@ -24,7 +24,7 @@ describe('Login Feature', () => {
   it('should show an error message with invalid credentials', () => {
     cy.get('@userData').then((userData) => {
       // Use the Page Object methods directly for more granular control
-      loginPage.visit('/login');
+      loginPage.visit('/auth/login');
       loginPage.login(userData.username, userData.invalidPassword);
     });
 
